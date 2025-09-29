@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+    <h2>Admin Dashboard</h2>
+    <p>Welcome, {{ request.user.username }} (Superuser)</p>
+
+    <ul>
+        <li><a href="{% url 'dashboard' %}">Main Dashboard</a></li>
+        <li><a href="{% url 'publish_article' %}">Publish Article</a></li>
+        <li><a href="/admin/">Django Admin</a></li>
+        <li><a href="{% url 'logout' %}">Logout</a></li>
+    </ul>
+
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+</body>
+</html>
